@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Undangan Pernikahan</title>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Patrick+Hand&family=Shrikhand&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbeccb;--card:#fff8e6;--ink:#3b2140;--red:#c63a28;--mus:#f2b134;--teal:#1f6f6a;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#231327;--card:#341d39;--ink:#fbeccb;--red:#ff7a62;--teal:#6cc4bb;color-scheme:dark}}
@@ -43,7 +43,8 @@ body[data-tema=gemas]{--bg:#fbfbf9;--card:#fff;--ink:#3f6d9f;--red:#4a7fb5;--mus
 #gift{background:#ffdcea;color:#3f6d9f;border-radius:30px;padding:16px;margin-top:10px}
 #rsvp{display:block;width:100%;background:#e98cc0;color:#3b2140;margin-inline:0}
 #book p{text-align:left;border:1px solid var(--mus);border-radius:12px;padding:10px}
-</style></head><body><div class="stripe"></div>
+body[data-tema=gemas]{--fj:'Caveat Brush';--fi:'Patrick Hand'}
+</style></head><body data-tema="gemas"><div class="stripe"></div>
 <p id="msg">Memuat undangan...</p>
 <div id="cover" hidden><p data-k="sapaan"></p><h1 class="title"></h1><img id="gambar" alt="" hidden><div class="duo"></div><p id="ayat" data-k="ayat"></p><p>Halo,<br><strong id="guest"></strong></p><button id="open">💌 Buka undangan</button></div>
 <main id="main" hidden><h1 class="title"></h1><div class="duo"></div>
@@ -95,6 +96,7 @@ function render({set:S,cerita,galeri,kado,ucapan}){
  [['akad','Akad Nikah'],['resepsi','Resepsi']].forEach(([k,j])=>{const t=document.createElement('p');t.className='sub';t.textContent=S['judul_'+k]||j;$('[data-k='+k+']').before(t)});
  $('#maps').href=S.maps;qr('#qrmap',S.maps);
  if(S.musik)(lagu=new Audio(S.musik)).loop=true;
+ $('#music').hidden=false;try{musik(true)}catch(e){}document.addEventListener('click',()=>{if(on)musik(true)},{once:true});
  const tick=()=>{let s=Math.max(0,(new Date(S.waktu_iso)-Date.now())/1000|0);$('#cd').textContent='';[['Hari',s/86400],['Jam',s/3600%24],['Menit',s/60%60],['Detik',s%60]].forEach(([n,v])=>{const d=el('div','',$('#cd'));el('b',v|0,d);el('span',n,d)})};tick();setInterval(tick,1000);
  kado.forEach(([n,v])=>{el('p',n,$('#gift'));el('strong',v,$('#gift'));const b=el('button','Salin',$('#gift'));b.onclick=()=>navigator.clipboard.writeText(v).then(()=>b.textContent='Tersalin')});
  ucapan.forEach(([n,u])=>el('p',n+': '+u,$('#book')));
@@ -105,5 +107,5 @@ $('#rsvp').onclick=async()=>{const nama=$('#nama').value.trim(),b=$('#rsvp');if(
   if($('#hadir').value==='Hadir'){$('#ticket').hidden=false;qr('#qrin',location.origin+location.pathname+'?checkin='+r.id)}}
  catch(e){$('#status').textContent='Gagal terkirim. Coba lagi.';b.disabled=false}};
 $('#cek').onclick=()=>post({aksi:'checkin',id:P.get('checkin'),pin:$('#pin').value}).then(r=>$('#hasil').textContent=r.pesan).catch(e=>$('#hasil').textContent=e.message);
-fetch(API).then(r=>r.json()).then(render).catch(()=>$('#msg').textContent='Undangan belum bisa dimuat. Cek URL Web App di index.html.');
+fetch(API).then(r=>r.json()).then(render).catch(e=>{const m=$('#msg');m.hidden=false;m.textContent='Versi 3. Gagal: '+e.message+' | Alamat berakhiran: '+API.slice(-15)});
 </script></body></html>
