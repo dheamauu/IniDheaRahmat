@@ -44,9 +44,24 @@ body[data-tema=gemas]{--bg:#fbfbf9;--card:#fff;--ink:#3f6d9f;--red:#4a7fb5;--mus
 #rsvp{display:block;width:100%;background:#e98cc0;color:#3b2140;margin-inline:0}
 #book p{text-align:left;border:1px solid var(--mus);border-radius:12px;padding:10px}
 body[data-tema=gemas]{--fj:'Caveat Brush';--fi:'Patrick Hand'}
+.bulu{font-size:2rem}#cover .duo{background:#dfe8d8;border-radius:20px 20px 40px 40px;padding:26px 8px}
+#cover .pic{width:46%;border:8px dotted #f3a9d0;outline:2px solid #f3a9d0}#cover .pic+.pic{border-color:#c9b2f0;outline-color:#c9b2f0}
+.pita{border:6px solid #f6bcdb;border-radius:45% 45% 45% 45%/8% 8% 8% 8%;padding:28px 18px;margin:34px 0;position:relative}
+.pita::before,.pita::after{content:"🎀";position:absolute;left:50%;transform:translateX(-50%);font-size:2.6rem;top:-32px}.pita::after{top:auto;bottom:-32px}
+.ilus{max-width:70%;display:block;margin:14px auto}
+.bingkai{transform:rotate(-4deg)}.panggilan{transform:rotate(-6deg);margin:-20px 0 8px 45%;position:relative}p.title.panggilan{margin:0}
+.garis{position:relative}.garis::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--mus)}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:26px 0;position:relative}.baris:nth-child(even) .isi{order:2}.ikon{font-size:4rem}
+.bulan{border:5px solid #ffd45e;border-radius:40px;padding:14px;margin:30px 0}.bulan::before{content:"🎀";display:block;font-size:2.4rem;margin-top:-40px}
+.tgl{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.tgl .d{background:#f6bcdb;border-radius:50% 50% 50% 4px;font-weight:700}
+.disk{width:110px;height:110px;border-radius:50%;margin:auto;background:repeating-radial-gradient(#e98cc0 0 5px,#f6bcdb 5px 8px);border:30px double #fff;animation:putar 5s linear infinite}@keyframes putar{to{transform:rotate(360deg)}}
+.atm{background:linear-gradient(135deg,#a9d0ef,#f6bcdb);color:#24496f;border-radius:18px;padding:16px;margin:14px 0;text-align:left;box-shadow:0 6px 14px #0002}
+.atm .chip{width:38px;height:28px;border-radius:6px;background:#e8cd7a}.atm strong{display:block;font-size:1.5rem;letter-spacing:2px;word-break:break-all}.atm button{background:#fff}
+#gift{background:none;padding:0}
 </style></head><body data-tema="gemas"><div class="stripe"></div>
 <p id="msg">Memuat undangan...</p>
-<div id="cover" hidden><p data-k="sapaan"></p><h1 class="title"></h1><img id="gambar" alt="" hidden><div class="duo"></div><p id="ayat" data-k="ayat"></p><p>Halo,<br><strong id="guest"></strong></p><button id="open">💌 Buka undangan</button></div>
+<div id="cover" hidden><p data-k="sapaan"></p><h1 class="title"></h1><img id="gambar" alt="" hidden><div class="duo"></div><p>Halo,<br><strong id="guest"></strong></p><button id="open">💌 Buka undangan</button></div>
+<main id="ayatpage" hidden><div class="pita"><p id="ayat"></p></div><img class="ilus" id="ilus" alt="" hidden><button id="lanjut">Lanjut 💌</button></main>
 <main id="main" hidden><h1 class="title"></h1><div class="duo"></div>
 <section id="s_mempelai"><h2 data-k="judul_mempelai"></h2><p data-k="info_pria"></p><p data-k="info_wanita"></p></section>
 <section id="s_cerita"><h2 data-k="judul_cerita"></h2><div id="story"></div></section>
@@ -91,15 +106,42 @@ function render({set:S,cerita,galeri,kado,ucapan}){
  cerita.forEach(([a,b])=>{el('h3',a,$('#story'));el('p',b,$('#story'))});
  galeri.forEach(([u])=>photo($('#gal'),u,'📷'));
  S.video?$('#video').href=S.video:$('#video').hidden=true;
- const d0=new Date((S.waktu_iso||'').slice(0,10)+'T12:00:00');
- if(!isNaN(d0)){const kal=document.createElement('div');kal.className='kal';[-1,0,1].forEach(n=>{const d=new Date(d0);d.setDate(d.getDate()+n);const c=el('div','',kal,n?'':'h');el('span',d.toLocaleDateString('id-ID',{weekday:'long'}),c);el('b',d.getDate(),c)});$('#s_acara h2').after(kal)}
- [['akad','Akad Nikah'],['resepsi','Resepsi']].forEach(([k,j])=>{const t=document.createElement('p');t.className='sub';t.textContent=S['judul_'+k]||j;$('[data-k='+k+']').before(t)});
  $('#maps').href=S.maps;qr('#qrmap',S.maps);
  if(S.musik)(lagu=new Audio(S.musik)).loop=true;
  $('#music').hidden=false;try{musik(true)}catch(e){}document.addEventListener('click',()=>{if(on)musik(true)},{once:true});
  const tick=()=>{let s=Math.max(0,(new Date(S.waktu_iso)-Date.now())/1000|0);$('#cd').textContent='';[['Hari',s/86400],['Jam',s/3600%24],['Menit',s/60%60],['Detik',s%60]].forEach(([n,v])=>{const d=el('div','',$('#cd'));el('b',v|0,d);el('span',n,d)})};tick();setInterval(tick,1000);
  kado.forEach(([n,v])=>{el('p',n,$('#gift'));el('strong',v,$('#gift'));const b=el('button','Salin',$('#gift'));b.onclick=()=>navigator.clipboard.writeText(v).then(()=>b.textContent='Tersalin')});
  ucapan.forEach(([n,u])=>el('p',n+': '+u,$('#book')));
+ hias({...S,_kado:kado});
+}
+function hias(S){
+ const buat=(t,c,p,x='')=>el(t,x,p,c);
+ const gbr=(src,p)=>{if(!src)return;const g=buat('img','ilus',p);g.src=src;g.alt=''};
+ $('#cover .duo').before(Object.assign(document.createElement('div'),{className:'bulu',textContent:'🦋 💐 🦋'}));
+ $('#ayat').textContent=S.ayat||'"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."\n\nQS. Ar-Rum: 21 (Terjemahan Kemenag)';
+ if(S.foto_ayat){$('#ilus').src=S.foto_ayat;$('#ilus').hidden=false}
+ $('#open').onclick=()=>{$('#cover').hidden=true;$('#ayatpage').hidden=false;scrollTo(0,0);musik(on)};
+ $('#lanjut').onclick=()=>{$('#ayatpage').hidden=true;$('#main').hidden=false;scrollTo(0,0)};
+ // timeline akad & resepsi
+ const g=document.createElement('div');g.className='garis';
+ [['akad','Akad Nikah','💍'],['resepsi','Resepsi','🥂']].forEach(([k,j,ik])=>{const b=buat('div','baris',g),i=buat('div','isi',b);buat('p','sub',i,S['judul_'+k]||j);[S.tanggal,S[k],S.lokasi].forEach(t=>buat('p','',i,t||''));const a=buat('a','btn',i,'Lihat lokasi');a.href=S.maps;a.target='_blank';buat('div','ikon',b,ik)});
+ ['tanggal','akad','resepsi','lokasi'].forEach(k=>$('#s_acara [data-k='+k+']').hidden=true);
+ $('#s_acara h2').after(g);
+ // kalender sebulan
+ const m=(S.waktu_iso||'').match(/^(\d{4})-(\d\d)-(\d\d)/);
+ if(m){const y=+m[1],bl=m[2]-1,h=+m[3],k=buat('div','bulan',$('#s_acara'));buat('p','sub',k,new Date(y,bl,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}));const t=buat('div','tgl',k);['Mg','Sn','Sl','Rb','Km','Jm','Sb'].forEach(n=>buat('b','',t,n));for(let n=new Date(y,bl,1).getDay();n>0;n--)buat('span','',t);for(let n=1;n<=new Date(y,bl+1,0).getDate();n++)buat('span',n===h?'d':'',t,n);g.before(k)}
+ buat('div','disk',$('#s_acara'));const pl=buat('button','',$('#s_acara'),'⏯ Putar lagu');pl.onclick=e=>{e.stopPropagation();$('#music').click()};
+ // kartu ATM
+ $('#gift').textContent='';
+ S._kado.forEach(([n,v])=>{const c=buat('div','atm',$('#gift'));buat('div','chip',c);buat('p','',c,n);buat('strong','',c,v);const b=buat('button','',c,'📋 Salin');b.onclick=()=>navigator.clipboard.writeText(v).then(()=>b.textContent='✅ Tersalin')});
+ // love your wishes
+ const s=$('#s_rsvp'),form=document.createElement('div');form.hidden=true;
+ [...s.children].slice(1).filter(e=>e.id!=='book').forEach(e=>form.append(e));
+ const kotak=document.createElement('div');kotak.className='pita';
+ buat('p','',kotak,S.teks_rsvp||'Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir. Mohon konfirmasi kehadiran melalui RSVP berikut.');
+ const r=buat('button','',kotak,'💌 RSVP');r.onclick=()=>{form.hidden=!form.hidden};
+ $('#book').before(kotak,form);
+ gbr(S.foto_penutup,$('#main'));
 }
 $('#rsvp').onclick=async()=>{const nama=$('#nama').value.trim(),b=$('#rsvp');if(!nama){$('#status').textContent='Isi nama dulu, ya.';return}
  b.disabled=true;$('#status').textContent='Mengirim...';
