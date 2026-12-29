@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeccb;--card:#fff8e6;--ink:#3b2140;--red:#c63a28;--mus:#f2b134;--teal:#1f6f6a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#231327;--card:#341d39;--ink:#fbeccb;--red:#ff7a62;--teal:#6cc4bb;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#231327;--card:#341d39;--ink:#fbeccb;--red:#ff7a62;--teal:#6cc4bb;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fi,'Space Grotesk'),sans-serif;text-align:center}
+main,#cover{max-width:460px;margin:auto;padding:24px 18px}
+h1,h2{font-family:var(--fj,Shrikhand),cursive;font-weight:400;line-height:1.15;color:var(--red);margin:8px 0}h1{font-size:2.8rem}h2{font-size:1.8rem}
+section{margin:22px 0;padding:20px 16px;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--teal)}
+.stripe{height:24px;background:linear-gradient(var(--red) 33%,var(--mus) 0 66%,var(--teal) 0)}
+.duo{display:flex;justify-content:center;gap:14px;margin:18px 0}
+.pic{width:120px;background:#fff;color:#3b2140;padding:7px 7px 4px;border:1px solid #3b2140;transform:rotate(-4deg);font-weight:700}
+.pic+.pic{transform:rotate(4deg)}
+.ph{aspect-ratio:1;background:#f2b134 center/cover;display:grid;place-items:center;font:2.4rem var(--fj,Shrikhand),cursive}
+button,.btn{display:inline-block;margin:5px;padding:10px 18px;font:700 .95rem var(--fi,'Space Grotesk'),sans-serif;background:var(--mus);color:#3b2140;border:2px solid #3b2140;border-radius:99px;box-shadow:3px 3px 0 #3b2140;cursor:pointer;text-decoration:none}
+input,select,textarea{width:100%;margin:5px 0;padding:10px;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:10px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cd b{display:block;font:1.7rem var(--fj,Shrikhand),cursive;color:var(--teal)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal .ph{border:2px solid var(--ink);color:#3b2140}
+.qr{display:inline-block;background:#fff;padding:12px;margin:8px}
+#music{position:fixed;right:14px;bottom:14px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+body[data-tema=gemas]{--bg:#fbfbf9;--card:#fff;--ink:#3f6d9f;--red:#4a7fb5;--mus:#a9d0ef;--teal:#f6c1d9;color-scheme:light;font-size:18px}
+[data-tema=gemas] h1{font-size:3.4rem}[data-tema=gemas] section{border:0;border-radius:28px;box-shadow:0 0 0 6px #ffdcea}
+[data-tema=gemas] .stripe{height:auto;background:none;font-size:2.4rem}[data-tema=gemas] .stripe::before{content:"🎀"}
+[data-tema=gemas] .pic{border:6px solid #d9bd7e}[data-tema=gemas] button,[data-tema=gemas] .btn{border:0;box-shadow:none;color:#24496f}
+.bingkai{width:200px;margin:14px auto;border:8px solid #d9bd7e;background:#fff}.panggilan{font:2.4rem var(--fj,Shrikhand),cursive;color:#d96aa7;margin:0}
+#gambar{max-width:80%;margin:auto;display:block}#ayat:not(:empty){background:#ffdcea;color:#3f6d9f;border-radius:30px;padding:18px}
+[data-k]{white-space:pre-line}
+.hati{position:fixed;bottom:-40px;pointer-events:none;animation:naik 9s linear infinite}@keyframes naik{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+#gambar{animation:goyang 3s ease-in-out infinite}@keyframes goyang{50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.hati{display:none}#gambar{animation:none}}
+.kal{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--mus);margin:14px 0;transform:rotate(-2deg)}
+.kal div{padding:8px;border-inline:1px solid var(--mus)}.kal b{display:block;font-size:2.6rem}
+.kal .h b{color:#d96aa7;background:center/contain no-repeat;position:relative}.kal .h b::before{content:"♡";position:absolute;inset:0;font-size:5rem;line-height:3.8rem;opacity:.45}
+.sub{font:2rem var(--fj,Shrikhand),cursive;color:#d96aa7;margin:18px 0 0}
+#s_acara h2,#s_kado h2,#s_rsvp h2{font-size:2.4rem}
+#s_acara h2::after,#s_kado h2::after{content:"── ♡ ──";display:block;font-size:1rem;color:var(--mus)}
+#gift{background:#ffdcea;color:#3f6d9f;border-radius:30px;padding:16px;margin-top:10px}
+#rsvp{display:block;width:100%;background:#e98cc0;color:#3b2140;margin-inline:0}
+#book p{text-align:left;border:1px solid var(--mus);border-radius:12px;padding:10px}
+</style></head><body><div class="stripe"></div>
+<p id="msg">Memuat undangan...</p>
+<div id="cover" hidden><p data-k="sapaan"></p><h1 class="title"></h1><img id="gambar" alt="" hidden><div class="duo"></div><p id="ayat" data-k="ayat"></p><p>Halo,<br><strong id="guest"></strong></p><button id="open">💌 Buka undangan</button></div>
+<main id="main" hidden><h1 class="title"></h1><div class="duo"></div>
+<section id="s_mempelai"><h2 data-k="judul_mempelai"></h2><p data-k="info_pria"></p><p data-k="info_wanita"></p></section>
+<section id="s_cerita"><h2 data-k="judul_cerita"></h2><div id="story"></div></section>
+<section id="s_galeri"><h2 data-k="judul_galeri"></h2><div class="gal" id="gal"></div><a class="btn" id="video" target="_blank">▶ Video</a></section>
+<section id="s_acara"><h2 data-k="judul_acara"></h2><p data-k="tanggal"></p><p data-k="akad"></p><p data-k="resepsi"></p><p data-k="lokasi"></p><p data-k="dresscode"></p><div class="cd" id="cd"></div><a class="btn" id="maps" target="_blank">📍 Buka Maps</a><br><div class="qr" id="qrmap"></div></section>
+<section id="s_rsvp"><h2 data-k="judul_rsvp"></h2><input id="nama" placeholder="Nama" aria-label="Nama" maxlength="60"><select id="hadir" aria-label="Kehadiran"><option>Hadir</option><option>Tidak bisa hadir</option></select><select id="jml" aria-label="Jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select><textarea id="ucap" placeholder="Ucapan & doa" aria-label="Ucapan" maxlength="300"></textarea><button id="rsvp">Kirim</button><p id="status"></p><div id="ticket" hidden><p>Screenshot QR ini untuk check-in.</p><div class="qr" id="qrin"></div></div><div id="book"></div></section>
+<section id="s_kado"><h2 data-k="judul_kado"></h2><div id="gift"></div></section>
+<h2 data-k="penutup"></h2><p>With love</p><p class="title panggilan"></p></main>
+<main id="panitia" hidden><section><h2>Check-in tamu</h2><input id="pin" type="password" placeholder="PIN panitia" aria-label="PIN"><button id="cek">Check-in</button><p id="hasil"></p></section></main>
+<button id="music" hidden>🔊 Musik</button><div class="stripe"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Tempel URL Web App Apps Script di sini
+const API='https://script.google.com/macros/s/AKfycbzPhinP71KvUURZ04tCnsUP6BtLuaiiPJXcm90ttwi8l6lcblj2agyoZNL4DQSixwCgXg/exec';
+const $=s=>document.querySelector(s);
+const el=(t,x,p,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;p.append(e);return e};
+const P=new URLSearchParams(location.search),tamu=P.get('to')||'Tamu Istimewa';
+const post=d=>fetch(API,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(!r.ok)throw Error(r.pesan);return r});
+const qr=(s,text)=>{$(s).textContent='';new QRCode($(s),{text,width:160,height:160})};
+const photo=(box,src,f)=>{const p=el('div',src?'':f,box,'ph');if(src)p.style.backgroundImage=`url("${encodeURI(src)}")`};
+let timer,ac,i=0,lagu;
+function musik(on){if(lagu){on?lagu.play().catch(()=>{}):lagu.pause();return}clearInterval(timer);timer=0;if(!on)return;ac=ac||new AudioContext();ac.resume();timer=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=[262,330,392,494,440,392,330,294][i++%8];g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.5)},340)}
+let on=true;
+$('#open').onclick=()=>{$('#cover').hidden=true;$('#main').hidden=false;$('#music').hidden=false;scrollTo(0,0);musik(true)};
+$('#music').onclick=()=>{on=!on;musik(on);$('#music').textContent=on?'🔊 Musik':'🔇 Musik'};
+function render({set:S,cerita,galeri,kado,ucapan}){
+ $('#msg').hidden=true;
+ if(P.get('checkin')){$('#panitia').hidden=false;return}
+ const tema=S.tema||'gemas';document.body.dataset.tema=tema;
+ const fj=S.font_judul||(tema==='gemas'?'Caveat Brush':'Shrikhand'),fi=S.font_isi||(tema==='gemas'?'Patrick Hand':'Space Grotesk');
+ [fj,fi].forEach(f=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f);document.head.append(l)});
+ document.body.style.setProperty('--fj','"'+fj+'"');document.body.style.setProperty('--fi','"'+fi+'"');
+ if(S.gambar_cover){$('#gambar').src=S.gambar_cover;$('#gambar').hidden=false;document.querySelector('#cover .duo').hidden=true}
+ ['pria','wanita'].forEach(k=>{const box=document.createElement('div');photo(box,S['foto_'+k],(S['nama_'+k]||'?')[0]);box.firstChild.classList.add('bingkai');el('p',S['nama_'+k],box,'panggilan');$('[data-k=info_'+k+']').before(box)});
+ if((S.animasi||'ya').toLowerCase()==='ya')for(let n=0;n<10;n++){const s=el('span',n%2?'🩷':'🤍',document.body,'hati');s.style.left=n*10+3+'%';s.style.animationDelay=n*1.7%9+'s'}
+ $('#cover').hidden=false;$('#guest').textContent=tamu;if(P.get('to'))$('#nama').value=tamu;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=S[e.dataset.k]||'');
+ document.querySelectorAll('.title').forEach(e=>e.textContent=S.nama_pria+' & '+S.nama_wanita);
+ document.title='Undangan '+S.nama_pria+' & '+S.nama_wanita;
+ document.querySelectorAll('#cover .duo').forEach(d=>[['pria'],['wanita']].forEach(([k])=>{const c=el('div','',d,'pic');photo(c,S['foto_'+k],(S['nama_'+k]||'?')[0]);el('span',S['nama_'+k],c)}));
+ ['mempelai','cerita','galeri','acara','rsvp','kado'].forEach(k=>$('#s_'+k).hidden=(S['tampil_'+k]||'').toLowerCase()!=='ya');
+ cerita.forEach(([a,b])=>{el('h3',a,$('#story'));el('p',b,$('#story'))});
+ galeri.forEach(([u])=>photo($('#gal'),u,'📷'));
+ S.video?$('#video').href=S.video:$('#video').hidden=true;
+ const d0=new Date((S.waktu_iso||'').slice(0,10)+'T12:00:00');
+ if(!isNaN(d0)){const kal=document.createElement('div');kal.className='kal';[-1,0,1].forEach(n=>{const d=new Date(d0);d.setDate(d.getDate()+n);const c=el('div','',kal,n?'':'h');el('span',d.toLocaleDateString('id-ID',{weekday:'long'}),c);el('b',d.getDate(),c)});$('#s_acara h2').after(kal)}
+ [['akad','Akad Nikah'],['resepsi','Resepsi']].forEach(([k,j])=>{const t=document.createElement('p');t.className='sub';t.textContent=S['judul_'+k]||j;$('[data-k='+k+']').before(t)});
+ $('#maps').href=S.maps;qr('#qrmap',S.maps);
+ if(S.musik)(lagu=new Audio(S.musik)).loop=true;
+ const tick=()=>{let s=Math.max(0,(new Date(S.waktu_iso)-Date.now())/1000|0);$('#cd').textContent='';[['Hari',s/86400],['Jam',s/3600%24],['Menit',s/60%60],['Detik',s%60]].forEach(([n,v])=>{const d=el('div','',$('#cd'));el('b',v|0,d);el('span',n,d)})};tick();setInterval(tick,1000);
+ kado.forEach(([n,v])=>{el('p',n,$('#gift'));el('strong',v,$('#gift'));const b=el('button','Salin',$('#gift'));b.onclick=()=>navigator.clipboard.writeText(v).then(()=>b.textContent='Tersalin')});
+ ucapan.forEach(([n,u])=>el('p',n+': '+u,$('#book')));
+}
+$('#rsvp').onclick=async()=>{const nama=$('#nama').value.trim(),b=$('#rsvp');if(!nama){$('#status').textContent='Isi nama dulu, ya.';return}
+ b.disabled=true;$('#status').textContent='Mengirim...';
+ try{const r=await post({aksi:'rsvp',nama,hadir:$('#hadir').value,jumlah:$('#jml').value,ucapan:$('#ucap').value});$('#status').textContent='Tersimpan, makasih!';
+  if($('#hadir').value==='Hadir'){$('#ticket').hidden=false;qr('#qrin',location.origin+location.pathname+'?checkin='+r.id)}}
+ catch(e){$('#status').textContent='Gagal terkirim. Coba lagi.';b.disabled=false}};
+$('#cek').onclick=()=>post({aksi:'checkin',id:P.get('checkin'),pin:$('#pin').value}).then(r=>$('#hasil').textContent=r.pesan).catch(e=>$('#hasil').textContent=e.message);
+fetch(API).then(r=>r.json()).then(render).catch(()=>$('#msg').textContent='Undangan belum bisa dimuat. Cek URL Web App di index.html.');
+</script></body></html>
